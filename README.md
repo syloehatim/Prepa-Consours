@@ -19,7 +19,9 @@ Page statique (GitHub Pages) : calendrier des concours BCE / ECRICOME / SIGEM, a
 
 ## Agenda
 
-Abonnement recommandé (mises à jour automatiques) : dans Google Agenda, « Autres agendas » → « À partir de l'URL » → `https://<compte>.github.io/<depot>/calendar.ics`. Sur iPhone : Réglages → Calendrier → Comptes → Ajouter un calendrier avec abonnement.
+Boutons d'abonnement en haut de la page (Google Agenda, iPhone/Outlook). À la main dans Google Agenda : « Autres agendas » → « À partir de l'URL » → `https://syloehatim.github.io/Prepa-Consours/calendar.ics`.
+
+Google ignore les rappels intégrés au fichier : régler les notifications par défaut de l'agenda « Concours ECG 2027 » dans ses paramètres. Google relit un agenda abonné toutes les 12 à 24 h environ.
 
 ## Aperçu local
 

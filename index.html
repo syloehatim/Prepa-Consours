@@ -140,7 +140,9 @@
     <p class="sub" id="sous-titre"></p>
     <div class="meta">
       <span id="maj"></span>
-      <a class="btn primary" href="calendar.ics" download>📅 Ajouter les dates à mon agenda</a>
+      <a class="btn primary" id="cal-google" href="#" target="_blank" rel="noopener">📅 S'abonner dans Google Agenda</a>
+      <a class="btn" id="cal-webcal" href="#">iPhone / Outlook</a>
+      <a class="btn" href="calendar.ics" download>Fichier .ics</a>
     </div>
     <p class="next-title">Prochaines échéances</p>
     <div class="next" id="next"></div>
@@ -350,6 +352,13 @@ function showTab() {
   document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + ok));
   document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("active", a.dataset.tab === ok));
 }
+// Liens d'abonnement à l'agenda (construits depuis l'URL de la page)
+(() => {
+  const ics = new URL("calendar.ics", location.href);
+  const webcal = "webcal://" + ics.host + ics.pathname;
+  document.getElementById("cal-google").href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal);
+  document.getElementById("cal-webcal").href = webcal;
+})();
 window.addEventListener("hashchange", showTab);
 showTab();
 
