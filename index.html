@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concours ECG 2027 — suivi</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1d2433; --muted: #5d6677; --line: #e3dfd6;
+    --accent: #23408e; --accent-soft: #e6ebf7; --ok: #1f7a4d; --ok-soft: #e2f3ea;
+    --warn: #a35b00; --warn-soft: #fbefdc; --bad: #b42318; --bad-soft: #fde8e6;
+    --t-inscription: #23408e; --t-ecrit: #7a3e9d; --t-oral: #0f7b7b; --t-resultat: #1f7a4d; --t-sigem: #a35b00; --t-admin: #5d6677;
+    --radius: 10px; --shadow: 0 1px 2px rgba(20,30,50,.06), 0 2px 8px rgba(20,30,50,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c; --card: #1b1f29; --ink: #e8eaf0; --muted: #9aa3b5; --line: #2c3240;
+      --accent: #8fa8ff; --accent-soft: #232c45; --ok: #5cc98f; --ok-soft: #173225;
+      --warn: #f0a947; --warn-soft: #3a2a12; --bad: #ff7b6e; --bad-soft: #3d1c19;
+      --t-inscription: #8fa8ff; --t-ecrit: #c99be6; --t-oral: #5fd0d0; --t-resultat: #5cc98f; --t-sigem: #f0a947; --t-admin: #9aa3b5;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 48px; }
+  header { padding: 28px 0 8px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; font-size: .9rem; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; font-size: .9rem; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #10131a; } }
+
+  .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 18px 0 6px; }
+  .next .item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); border-left: 4px solid var(--accent); }
+  .next .when { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .next .count { font-weight: 700; font-size: 1.15rem; margin: 2px 0; }
+  .next .what { font-size: .95rem; }
+  .next-title { font-size: .85rem; color: var(--muted); margin: 18px 0 0; text-transform: uppercase; letter-spacing: .05em; }
+
+  nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 18px; padding-top: 6px; overflow-x: auto; }
+  nav.tabs a { padding: 10px 14px; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 600; }
+  nav.tabs a.active { color: var(--accent); border-bottom-color: var(--accent); }
+  nav.tabs .badge { font-size: .75rem; background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 1px 7px; margin-left: 4px; }
+  section.tab { display: none; padding-top: 18px; }
+  section.tab.active { display: block; }
+  h2 { font-size: 1.15rem; margin: 26px 0 10px; }
+  h2:first-child { margin-top: 4px; }
+
+  /* Calendrier */
+  .month { margin-bottom: 18px; }
+  .month h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; }
+  .ev { display: grid; grid-template-columns: 112px 1fr; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 6px; box-shadow: var(--shadow); border-left: 4px solid var(--c, var(--line)); }
+  .ev .d { font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .ev .t { font-weight: 600; }
+  .ev .x { color: var(--muted); font-size: .9rem; }
+  .ev.past { opacity: .55; }
+  .ev.now { outline: 2px solid var(--accent); }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 7px; border-radius: 99px; margin-left: 6px; vertical-align: 1px; }
+  .tag.prov { background: var(--warn-soft); color: var(--warn); }
+  .tag.now { background: var(--accent); color: #fff; }
+  .tag.key { background: var(--bad-soft); color: var(--bad); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; color: var(--muted); margin-bottom: 14px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); font-size: .93rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  td small { color: var(--muted); display: block; }
+  .note { color: var(--muted); font-size: .88rem; margin: 8px 0 0; }
+  .reperes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .reperes div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+  .reperes b { display: block; font-size: 1.25rem; }
+  .reperes span { font-size: .8rem; color: var(--muted); }
+
+  /* Actions */
+  .progress { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: var(--ok); border-radius: 99px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 5px 12px; font-size: .85rem; cursor: pointer; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .chip.on, .tag.now { color: #10131a; } }
+  .group h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
+  .act { display: grid; grid-template-columns: 26px 1fr; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 6px; box-shadow: var(--shadow); }
+  .box { width: 20px; height: 20px; border: 2px solid var(--muted); border-radius: 5px; margin-top: 2px; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: #fff; }
+  .act.done .box { background: var(--ok); border-color: var(--ok); }
+  .act.done .at { text-decoration: line-through; color: var(--muted); }
+  .act.late { border-left: 4px solid var(--bad); }
+  .at { font-weight: 600; }
+  .ad { color: var(--muted); font-size: .9rem; }
+  .am { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; font-size: .78rem; }
+  .am span { padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .am .late { background: var(--bad-soft); color: var(--bad); }
+  .am .crit { background: var(--bad-soft); color: var(--bad); }
+  .am .ech { background: transparent; color: var(--muted); font-weight: 500; padding-left: 0; }
+  .empty { color: var(--muted); padding: 20px 0; }
+
+  /* Conseils */
+  .search { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font-size: 1rem; margin-bottom: 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; box-shadow: var(--shadow); }
+  summary { cursor: pointer; padding: 12px 14px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-size: 1.2rem; font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  summary small { color: var(--muted); font-weight: 500; margin-left: 8px; }
+  .tips { padding: 0 14px 10px; }
+  .tip { padding: 9px 0; border-top: 1px solid var(--line); }
+  .tip b { display: block; }
+  .tip p { margin: 2px 0 0; color: var(--muted); font-size: .93rem; }
+  mark { background: var(--warn-soft); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  footer a { color: var(--accent); }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 1.4rem; }
+    .ev { grid-template-columns: 1fr; gap: 2px; }
+    th, td { padding: 8px; }
+    nav.tabs a { padding: 10px 9px; }
+  }
+  @media print {
+    nav.tabs, .filters, .search, .btn, .next, .next-title { display: none !important; }
+    section.tab { display: block !important; page-break-before: always; }
+    details { break-inside: avoid; }
+    details:not([open]) .tips { display: block; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="titre">Concours ECG 2027</h1>
+    <p class="sub" id="sous-titre"></p>
+    <div class="meta">
+      <span id="maj"></span>
+      <a class="btn primary" href="calendar.ics" download>📅 Ajouter les dates à mon agenda</a>
+    </div>
+    <p class="next-title">Prochaines échéances</p>
+    <div class="next" id="next"></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <a href="#calendrier" data-tab="calendrier">Calendrier</a>
+    <a href="#actions" data-tab="actions">Actions <span class="badge" id="badge-actions"></span></a>
+    <a href="#conseils" data-tab="conseils">Conseils</a>
+  </nav>
+
+  <section class="tab" id="tab-calendrier">
+    <div class="legend" id="legend"></div>
+    <div id="cal"></div>
+    <h2>Écrits BCE, jour par jour</h2>
+    <table>
+      <thead><tr><th>Jour</th><th>Matin</th><th>Après-midi</th></tr></thead>
+      <tbody id="bce"></tbody>
+    </table>
+    <p class="note" id="bce-note"></p>
+    <h2>Repères</h2>
+    <div class="reperes" id="reperes"></div>
+  </section>
+
+  <section class="tab" id="tab-actions">
+    <div class="progress">
+      <div><b id="prog-txt"></b></div>
+      <div class="bar"><i id="prog-bar" style="width:0"></i></div>
+    </div>
+    <div class="filters" id="f-statut"></div>
+    <div class="filters" id="f-qui"></div>
+    <div id="acts"></div>
+  </section>
+
+  <section class="tab" id="tab-conseils">
+    <input class="search" id="q" type="search" placeholder="Rechercher un conseil (ex. stylo, SIGEM, logement…)">
+    <div id="tips"></div>
+  </section>
+
+  <footer>
+    <div id="source"></div>
+    <div id="liens" style="margin-top:6px"></div>
+  </footer>
+</div>
+
+<script>
+const TYPES = {
+  inscription: "Inscriptions", ecrit: "Écrits", resultat: "Résultats",
+  oral: "Oraux", sigem: "SIGEM", admin: "Pratique"
+};
+const fmtDay = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+const fmtDayY = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+const fmtMonth = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" });
+const fmtTime = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+function parse(s) {
+  if (!s) return null;
+  const [d, t] = s.split("T");
+  const [y, m, dd] = d.split("-").map(Number);
+  const [hh, mi] = t ? t.split(":").map(Number) : [0, 0];
+  const dt = new Date(y, m - 1, dd, hh, mi);
+  dt.hasTime = !!t;
+  return dt;
+}
+function endOf(s) {               // fin effective d'un événement (fin de journée si pas d'heure)
+  const d = parse(s); if (!d) return null;
+  if (!d.hasTime) d.setHours(23, 59, 59);
+  return d;
+}
+function dayLabel(d) { return fmtDay.format(d).replace(".", "") + (d.hasTime ? " " + fmtTime.format(d) : ""); }
+function rangeLabel(e) {
+  const a = parse(e.debut), b = parse(e.fin);
+  if (!b) return dayLabel(a);
+  return dayLabel(a) + " → " + dayLabel(b);
+}
+function daysUntil(d) {
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const x = new Date(d); x.setHours(0, 0, 0, 0);
+  return Math.round((x - t) / 864e5);
+}
+function countdown(n) {
+  if (n < 0) return "passé";
+  if (n === 0) return "aujourd'hui";
+  if (n === 1) return "demain";
+  if (n < 60) return "dans " + n + " jours";
+  return "dans " + Math.round(n / 7) + " semaines";
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function render(D) {
+  const now = new Date();
+  document.getElementById("titre").textContent = D.meta.titre;
+  document.getElementById("sous-titre").textContent = D.meta.sous_titre;
+  document.getElementById("maj").textContent = "Mis à jour le " + fmtDayY.format(parse(D.meta.maj));
+  document.getElementById("source").textContent = D.meta.source;
+  document.getElementById("liens").innerHTML = "Sites de référence : " +
+    D.liens.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ");
+
+  // Prochaines échéances : événements importants pas encore terminés, + actions non faites
+  const evs = D.calendrier.filter(e => e.important).map(e => {
+    const start = parse(e.debut), end = endOf(e.fin || e.debut);
+    const ongoing = !e.echeance && start <= now && end >= now;
+    return { target: ongoing ? end : start, ongoing, e };
+  }).filter(x => endOf(x.e.fin || x.e.debut) >= now).sort((a, b) => a.target - b.target).slice(0, 3);
+  document.getElementById("next").innerHTML = evs.map(({ target, ongoing, e }) => {
+    const n = daysUntil(target);
+    return `<div class="item" style="border-left-color:var(--t-${e.type})">
+      <div class="when">${ongoing ? "En cours · se termine" : ""} ${esc(dayLabel(target))}</div>
+      <div class="count">${countdown(n)}</div>
+      <div class="what">${esc(e.titre)}${e.provisoire ? '<span class="tag prov">prévisionnel</span>' : ""}</div>
+    </div>`;
+  }).join("") || '<div class="empty">Plus d\'échéance à venir. Bravo !</div>';
+
+  // Légende
+  document.getElementById("legend").innerHTML = Object.entries(TYPES)
+    .map(([k, v]) => `<span style="--c:var(--t-${k})">${v}</span>`).join("");
+
+  // Calendrier par mois
+  const byMonth = new Map();
+  [...D.calendrier].sort((a, b) => parse(a.debut) - parse(b.debut)).forEach(e => {
+    const d = parse(e.debut), k = d.getFullYear() * 100 + d.getMonth();
+    if (!byMonth.has(k)) byMonth.set(k, { label: fmtMonth.format(d), items: [] });
+    byMonth.get(k).items.push(e);
+  });
+  document.getElementById("cal").innerHTML = [...byMonth.values()].map(m => `
+    <div class="month"><h3>${esc(m.label)}</h3>${m.items.map(e => {
+      const start = parse(e.debut), end = endOf(e.fin || e.debut);
+      const past = end < now, cur = start <= now && end >= now;
+      return `<div class="ev ${past ? "past" : ""} ${cur ? "now" : ""}" style="--c:var(--t-${e.type})">
+        <div class="d">${esc(rangeLabel(e))}</div>
+        <div><span class="t">${esc(e.titre)}</span>${cur ? '<span class="tag now">en cours</span>' : ""}${e.echeance && e.important ? '<span class="tag key">date limite</span>' : ""}${e.provisoire ? '<span class="tag prov">prévisionnel</span>' : ""}
+        ${e.detail ? `<div class="x">${esc(e.detail)}</div>` : ""}</div>
+      </div>`;
+    }).join("")}</div>`).join("");
+
+  document.getElementById("bce").innerHTML = D.ecrits_bce.map(r => `<tr>
+    <td><b>${esc(r.jour)}</b></td>
+    <td>${esc(r.matin)}${r.matin_ecole ? `<small>${esc(r.matin_ecole)}</small>` : ""}</td>
+    <td>${r.am ? esc(r.am) + `<small>${esc(r.am_ecole)}</small>` : "—"}</td></tr>`).join("");
+  document.getElementById("bce-note").textContent = D.ecrits_bce_note;
+  document.getElementById("reperes").innerHTML = D.reperes.map(r => `<div><b>${esc(r.valeur)}</b><span>${esc(r.label)}</span></div>`).join("");
+
+  // Actions
+  const total = D.actions.length, done = D.actions.filter(a => a.fait).length;
+  document.getElementById("prog-txt").textContent = `${done} action${done > 1 ? "s" : ""} faite${done > 1 ? "s" : ""} sur ${total}`;
+  document.getElementById("prog-bar").style.width = (100 * done / total) + "%";
+  const late = D.actions.filter(a => !a.fait && endOf(a.echeance) < now).length;
+  document.getElementById("badge-actions").textContent = late ? `${late} en retard` : `${total - done} à faire`;
+
+  const state = { statut: "todo", qui: "Tous" };
+  const statuts = [["todo", "À faire"], ["done", "Faites"], ["all", "Toutes"]];
+  const quis = ["Tous", "Élève", "Parents", "Ensemble"];
+  function chips(id, opts, key) {
+    document.getElementById(id).innerHTML = opts.map(([v, l]) =>
+      `<button class="chip ${state[key] === v ? "on" : ""}" data-k="${key}" data-v="${esc(v)}">${esc(l)}</button>`).join("");
+  }
+  function drawActs() {
+    chips("f-statut", statuts, "statut");
+    chips("f-qui", quis.map(q => [q, q === "Tous" ? "Tout le monde" : q]), "qui");
+    const list = D.actions
+      .filter(a => state.statut === "all" || (state.statut === "done" ? a.fait : !a.fait))
+      .filter(a => state.qui === "Tous" || a.qui === state.qui)
+      .sort((a, b) => parse(a.echeance) - parse(b.echeance));
+    const groups = [];
+    list.forEach(a => {
+      const g = groups.find(x => x.quand === a.quand);
+      g ? g.items.push(a) : groups.push({ quand: a.quand, items: [a] });
+    });
+    document.getElementById("acts").innerHTML = groups.map(g => `<div class="group"><h3>${esc(g.quand)}</h3>${g.items.map(a => {
+      const isLate = !a.fait && endOf(a.echeance) < now;
+      return `<div class="act ${a.fait ? "done" : ""} ${isLate ? "late" : ""}">
+        <div class="box">${a.fait ? "✓" : ""}</div>
+        <div><div class="at">${esc(a.titre)}</div>
+        ${a.detail ? `<div class="ad">${esc(a.detail)}</div>` : ""}
+        <div class="am"><span>${esc(a.qui)}</span>${a.critique ? '<span class="crit">bloquant</span>' : ""}${isLate ? '<span class="late">en retard</span>' : ""}<span class="ech">avant le ${esc(fmtDayY.format(parse(a.echeance)))}</span></div></div>
+      </div>`;
+    }).join("")}</div>`).join("") || '<div class="empty">Rien dans cette sélection.</div>';
+  }
+  document.getElementById("tab-actions").addEventListener("click", ev => {
+    const b = ev.target.closest(".chip"); if (!b) return;
+    state[b.dataset.k] = b.dataset.v; drawActs();
+  });
+  drawActs();
+
+  // Conseils
+  function drawTips(q) {
+    const nq = q.trim().toLowerCase();
+    const hl = s => {
+      const e = esc(s); if (!nq) return e;
+      const re = new RegExp("(" + nq.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      return e.replace(re, "<mark>$1</mark>");
+    };
+    document.getElementById("tips").innerHTML = D.conseils.map((p, i) => {
+      const items = p.items.filter(t => !nq || (t.titre + " " + t.texte + " " + p.phase).toLowerCase().includes(nq));
+      if (!items.length) return "";
+      return `<details ${nq || i === 0 ? "open" : ""}><summary><span>${esc(p.phase)}<small>${items.length}</small></span></summary>
+        <div class="tips">${items.map(t => `<div class="tip"><b>${hl(t.titre)}</b><p>${hl(t.texte)}</p></div>`).join("")}</div></details>`;
+    }).join("") || '<div class="empty">Aucun conseil ne correspond.</div>';
+  }
+  document.getElementById("q").addEventListener("input", e => drawTips(e.target.value));
+  drawTips("");
+}
+
+function showTab() {
+  const id = (location.hash || "#calendrier").slice(1);
+  const ok = ["calendrier", "actions", "conseils"].includes(id) ? id : "calendrier";
+  document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + ok));
+  document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("active", a.dataset.tab === ok));
+}
+window.addEventListener("hashchange", showTab);
+showTab();
+
+fetch("data.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(render)
+  .catch(() => { document.getElementById("next").innerHTML = '<div class="empty">Impossible de charger data.json (ouvrir la page via un serveur web, pas en fichier local).</div>'; });
+</script>
+</body>
+</html>

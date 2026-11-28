@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "titre": "Concours ECG 2027",
+    "sous_titre": "Calendrier, actions et conseils — prépa ECG2, Louis-le-Grand",
+    "maj": "2026-11-28",
+    "source": "Réunion FCPE Louis-le-Grand du 28 novembre 2026 (diapos + témoignages). Dates SIGEM prévisionnelles, à confirmer."
+  },
+
+  "calendrier": [
+    { "id": "c01", "debut": "2026-11-30", "titre": "Brochure concours du lycée envoyée aux 2e année", "detail": "Brochure interne LLG mise à jour (coefficients par école en p. 12).", "type": "admin" },
+    { "id": "c02", "debut": "2026-12-07T10:00", "fin": "2027-01-11T17:00", "titre": "Inscription BCE", "detail": "Sur concours-bce.com. Aller jusqu'à « dossier validé ».", "type": "inscription", "important": true },
+    { "id": "c03", "debut": "2026-12-07", "fin": "2027-01-19T23:59", "titre": "Inscription ECRICOME", "detail": "Sur ecricome.org (si double inscription BCE + ECRICOME).", "type": "inscription" },
+    { "id": "c04", "debut": "2027-01-11T17:00", "titre": "Clôture des inscriptions BCE (17h)", "detail": "Plus aucune modification possible après.", "type": "inscription", "echeance": true, "important": true },
+    { "id": "c05", "debut": "2027-01-12T10:00", "fin": "2027-01-19T17:00", "titre": "Paiement BCE", "detail": "En ligne, par carte bancaire de préférence. Échéances ECRICOME à confirmer.", "type": "inscription" },
+    { "id": "c06", "debut": "2027-01-19T17:00", "titre": "Limite pièces justificatives et paiement BCE (17h)", "detail": "Pièce d'identité valide, attestation JDC, autres pièces selon les cas. ECRICOME : 23h59 le même jour.", "type": "inscription", "echeance": true, "important": true },
+    { "id": "c07", "debut": "2027-01-19T23:59", "titre": "Clôture inscription + pièces ECRICOME (23h59)", "detail": "Si inscription ECRICOME.", "type": "inscription", "echeance": true, "important": true },
+    { "id": "c08", "debut": "2027-01-20", "fin": "2027-02-20", "titre": "Éventuel mail de refus du centre de province", "detail": "Pas de nouvelles = bonnes nouvelles. En cas de refus, repli sur Paris.", "type": "admin" },
+    { "id": "c09", "debut": "2027-03-01", "fin": "2027-03-31", "titre": "Convocations aux écrits", "detail": "À télécharger et imprimer (aucun envoi papier). Une alerte mail est envoyée.", "type": "admin" },
+    { "id": "c10", "debut": "2027-04-13", "fin": "2027-04-15", "titre": "Écrits ECRICOME", "detail": "Centres : Paris, Saint-Cloud, Saint-Maur, Versailles, Noisy-le-Grand.", "type": "ecrit", "important": true },
+    { "id": "c11", "debut": "2027-04-21", "fin": "2027-04-28", "titre": "Écrits BCE (hors week-end)", "detail": "Deux épreuves par jour. Voir le détail jour par jour ci-dessous.", "type": "ecrit", "important": true },
+    { "id": "c12", "debut": "2027-05-05", "titre": "Journée de secours BCE", "detail": "Uniquement en cas de reprogrammation d'une épreuve.", "type": "ecrit" },
+    { "id": "c13", "debut": "2027-06-08", "titre": "Admissibilité ECRICOME", "detail": "À partir de cette date.", "type": "resultat", "important": true },
+    { "id": "c14", "debut": "2027-06-09", "fin": "2027-06-11", "titre": "Admissibilité BCE", "detail": "Selon les écoles, sur le site de chacune.", "type": "resultat", "important": true },
+    { "id": "c15", "debut": "2027-06-11", "fin": "2027-06-13", "titre": "Réservation des créneaux d'oraux ECRICOME", "detail": "Réserver dès l'ouverture.", "type": "oral", "important": true },
+    { "id": "c16", "debut": "2027-06-14", "fin": "2027-06-26", "titre": "Oraux ECRICOME", "detail": "", "type": "oral" },
+    { "id": "c17", "debut": "2027-06-14", "fin": "2027-07-06", "titre": "Oraux BCE", "detail": "Dates selon les écoles. Réservation sur le site de chaque école.", "type": "oral" },
+    { "id": "c18", "debut": "2027-06-28", "titre": "SIGEM envoie l'identifiant (mail + SMS)", "detail": "Date approximative.", "type": "sigem", "provisoire": true },
+    { "id": "c19", "debut": "2027-06-29", "fin": "2027-07-06", "titre": "SIGEM : accepter la procédure et payer l'acompte de 800 €", "detail": "Boursiers exemptés. Acompte déduit ensuite des frais de scolarité.", "type": "sigem", "provisoire": true, "important": true },
+    { "id": "c20", "debut": "2027-07-04", "titre": "Fermeture de l'internat LLG (vers le 4-5 juillet)", "detail": "Prévoir un autre logement pour les derniers oraux si interne.", "type": "admin", "provisoire": true },
+    { "id": "c21", "debut": "2027-07-06", "fin": "2027-07-09", "titre": "Résultats d'admission BCE", "detail": "Selon les écoles. Affichage dans l'espace SIGEM vers le 12 juillet.", "type": "resultat" },
+    { "id": "c22", "debut": "2027-07-07", "titre": "Résultats d'admission ECRICOME", "detail": "", "type": "resultat" },
+    { "id": "c23", "debut": "2027-07-12", "fin": "2027-07-14", "titre": "SIGEM : saisie des vœux d'affectation", "detail": "Aucune modification après la fermeture du serveur.", "type": "sigem", "provisoire": true, "important": true },
+    { "id": "c24", "debut": "2027-07-16T14:00", "titre": "SIGEM : résultats d'affectation (14h)", "detail": "Un seul tour, aucune modification possible.", "type": "sigem", "provisoire": true, "important": true }
+  ],
+
+  "ecrits_bce": [
+    { "jour": "Mer 21 avril", "matin": "Culture générale", "matin_ecole": "EDHEC/ESSEC", "am": "Maths", "am_ecole": "EM Lyon" },
+    { "jour": "Jeu 22 avril", "matin": "HGG", "matin_ecole": "ESSEC", "am": "Maths", "am_ecole": "HEC/ESSEC" },
+    { "jour": "Ven 23 avril", "matin": "Culture générale", "matin_ecole": "HEC/EM Lyon", "am": "Maths 2", "am_ecole": "HEC/ESCP" },
+    { "jour": "Lun 26 avril", "matin": "HGG", "matin_ecole": "ESCP", "am": "Maths", "am_ecole": "EDHEC" },
+    { "jour": "Mar 27 avril", "matin": "Étude et synthèse de texte", "matin_ecole": "ESCP/HEC", "am": "Langue vivante A", "am_ecole": "ESSEC/HEC" },
+    { "jour": "Mer 28 avril", "matin": "Langue vivante B", "matin_ecole": "EM Lyon/ESCP", "am": "", "am_ecole": "" }
+  ],
+  "ecrits_bce_note": "L'école entre parenthèses est celle qui conçoit l'épreuve, pas celle qu'on vise. On passe toutes les épreuves ; chaque école applique ses propres coefficients (brochure du lycée, p. 12).",
+
+  "reperes": [
+    { "label": "Places HEC 2027", "valeur": "420" },
+    { "label": "Places ESSEC 2027", "valeur": "445" },
+    { "label": "Places ESCP 2027", "valeur": "430" },
+    { "label": "Places EDHEC 2027", "valeur": "490" },
+    { "label": "Places EM Lyon 2027", "valeur": "525" },
+    { "label": "LLG 2026 : intégrés connus / candidats ECG", "valeur": "35 / 46" }
+  ],
+
+  "actions": [
+    { "id": "a01", "echeance": "2026-12-06", "quand": "Tout de suite", "titre": "Vérifier que la carte d'identité ou le passeport est valide jusqu'en juillet 2027", "detail": "Sinon, lancer le renouvellement immédiatement.", "qui": "Parents", "fait": false },
+    { "id": "a02", "echeance": "2026-12-06", "quand": "Tout de suite", "titre": "Retrouver l'attestation JDC (ou d'exemption)", "detail": "Bloquant : sans elle, pas de concours. Un élève a perdu un an pour cette raison.", "qui": "Parents", "fait": false, "critique": true },
+    { "id": "a03", "echeance": "2026-12-06", "quand": "Avant le 7 décembre", "titre": "Créer une adresse mail familiale dédiée aux concours", "detail": "Mot de passe commun, configurée sur les deux téléphones. Éviter laposte.net. Servira aussi pour SIGEM.", "qui": "Parents", "fait": false },
+    { "id": "a04", "echeance": "2026-12-06", "quand": "Avant le 7 décembre", "titre": "Lire la brochure du lycée, notamment les coefficients par école (p. 12)", "detail": "", "qui": "Ensemble", "fait": false },
+    { "id": "a05", "echeance": "2026-12-20", "quand": "Avant les vacances de Noël", "titre": "Arrêter la liste d'écoles : rêve / content d'y aller / sécurité", "detail": "Et décider : BCE seule ou BCE + ECRICOME.", "qui": "Ensemble", "fait": false },
+    { "id": "a06", "echeance": "2026-12-20", "quand": "Avant les vacances de Noël", "titre": "Choisir le centre d'écrits : Paris ou province", "detail": "La province peut être très confortable (logement à 5 min à pied, centre calme).", "qui": "Ensemble", "fait": false },
+    { "id": "a07", "echeance": "2027-01-04", "quand": "Vacances de Noël", "titre": "Faire l'inscription BCE ensemble, au calme, jusqu'à « dossier validé »", "detail": "Ne pas attendre la fin : les serveurs saturent. Modifications possibles jusqu'au 11 janvier 17h.", "qui": "Ensemble", "fait": false },
+    { "id": "a08", "echeance": "2027-01-04", "quand": "Vacances de Noël", "titre": "Faire l'inscription ECRICOME (si retenue)", "detail": "Clôture le 19 janvier 23h59.", "qui": "Ensemble", "fait": false },
+    { "id": "a09", "echeance": "2027-01-04", "quand": "Vacances de Noël", "titre": "S'envoyer par mail le numéro d'inscription et le code confidentiel", "detail": "Un nouveau code de signature à chaque modification : c'est normal.", "qui": "Élève", "fait": false },
+    { "id": "a10", "echeance": "2027-01-11", "quand": "Avant le 11 janvier", "titre": "Scanner et téléverser les pièces justificatives (fichiers de moins de 2 Mo)", "detail": "Un fichier trop lourd est simplement « refusé », sans autre explication.", "qui": "Ensemble", "fait": false },
+    { "id": "a11", "echeance": "2027-01-11", "quand": "Avant le 11 janvier", "titre": "Vérifier que l'inscription BCE est bien validée", "detail": "Les étourdis existent, même majeurs.", "qui": "Parents", "fait": false },
+    { "id": "a12", "echeance": "2027-01-19", "quand": "12 → 19 janvier", "titre": "Payer les frais BCE (carte bancaire)", "detail": "Avant le 19 janvier 17h.", "qui": "Parents", "fait": false },
+    { "id": "a13", "echeance": "2027-01-19", "quand": "12 → 19 janvier", "titre": "Payer les frais ECRICOME (si inscription)", "detail": "Échéances à confirmer.", "qui": "Parents", "fait": false },
+    { "id": "a14", "echeance": "2027-01-31", "quand": "Soldes de janvier", "titre": "Acheter la tenue d'oral en 3-4 exemplaires + chaussures", "detail": "Même tenue déclinée, chemises de rechange, matières qui respirent. Faire les chaussures avant juin.", "qui": "Ensemble", "fait": false },
+    { "id": "a15", "echeance": "2027-02-20", "quand": "20 janvier → 20 février", "titre": "Surveiller un éventuel mail de refus du centre de province", "detail": "En cas de refus, l'élève passe à Paris. Ne pas hésiter à solliciter le lycée.", "qui": "Parents", "fait": false },
+    { "id": "a16", "echeance": "2027-03-15", "quand": "Mars", "titre": "Réserver l'hébergement près du centre si besoin (annulation gratuite)", "detail": "Internat LLG ouvert pendant les écrits, payant (≈ 10-15 €/nuit), sans demi-pension.", "qui": "Parents", "fait": false },
+    { "id": "a17", "echeance": "2027-03-31", "quand": "Mars", "titre": "Télécharger et imprimer les convocations aux écrits (plusieurs exemplaires)", "detail": "Le téléphone est éteint en salle : la version papier est indispensable.", "qui": "Élève", "fait": false },
+    { "id": "a18", "echeance": "2027-03-31", "quand": "Mars", "titre": "Repérage du centre d'examen un jour de semaine, avec le vrai moyen de transport", "detail": "Le week-end, trafic et fréquence des RER ne sont pas les mêmes.", "qui": "Ensemble", "fait": false },
+    { "id": "a19", "echeance": "2027-03-15", "quand": "Mi-mars", "titre": "Démarrer les révisions de fond (≈ 2 h/jour en plus des exercices)", "detail": "Un mois à un mois et demi avant les écrits, sans attendre les deux semaines sans cours.", "qui": "Élève", "fait": false },
+    { "id": "a20", "echeance": "2027-04-05", "quand": "Vacances de printemps", "titre": "Se renseigner sur les écoles : programmes, international, spécialisations", "detail": "À faire à froid, pas la semaine des résultats.", "qui": "Ensemble", "fait": false },
+    { "id": "a21", "echeance": "2027-04-07", "quand": "2 semaines avant les écrits", "titre": "Caler le rythme concours : coucher tôt, lever à l'heure des épreuves", "detail": "", "qui": "Élève", "fait": false },
+    { "id": "a22", "echeance": "2027-04-10", "quand": "Avant les écrits", "titre": "Préparer le matériel des écrits", "detail": "Boîte transparente, stylos à encre foncée + cartouches (pas de friction), Bic de secours, montre non connectée ou petit réveil, bouchons d'oreilles, vêtements en couches, repas et en-cas.", "qui": "Élève", "fait": false },
+    { "id": "a23", "echeance": "2027-04-10", "quand": "Avant les écrits", "titre": "Vérifier le passe Navigo et installer une appli de VTC", "detail": "Plan B en cas de panne de RER.", "qui": "Parents", "fait": false },
+    { "id": "a24", "echeance": "2027-05-31", "quand": "Avant juin", "titre": "Prévoir le logement pour les oraux de début juillet (internat fermé vers le 4-5 juillet)", "detail": "Concerne les internes.", "qui": "Parents", "fait": false },
+    { "id": "a25", "echeance": "2027-06-11", "quand": "Dès l'admissibilité", "titre": "Imprimer les convocations d'oraux et réserver les créneaux immédiatement", "detail": "Les écoles ouvrent à des dates différentes, les créneaux partent vite. Langues rares : jours imposés.", "qui": "Ensemble", "fait": false },
+    { "id": "a26", "echeance": "2027-06-13", "quand": "11 → 13 juin", "titre": "Réserver les créneaux d'oraux ECRICOME", "detail": "", "qui": "Ensemble", "fait": false },
+    { "id": "a27", "echeance": "2027-06-13", "quand": "Dès l'admissibilité", "titre": "Réserver trains et hôtels, contacter le BDE / club admissibles de chaque école", "detail": "Logement chez des élèves, hôtels partenaires, groupes WhatsApp ou Instagram, parfois accueil à la gare.", "qui": "Parents", "fait": false },
+    { "id": "a28", "echeance": "2027-06-28", "quand": "Fin juin", "titre": "Récupérer l'identifiant SIGEM (mail + SMS)", "detail": "", "qui": "Ensemble", "fait": false },
+    { "id": "a29", "echeance": "2027-07-06", "quand": "29 juin → ~6 juillet", "titre": "Accepter la procédure SIGEM et payer l'acompte de 800 €", "detail": "Boursiers exemptés.", "qui": "Parents", "fait": false },
+    { "id": "a30", "echeance": "2027-07-14", "quand": "12 → 14 juillet", "titre": "Saisir les vœux SIGEM dans l'ordre réel de préférence", "detail": "Uniquement des écoles où l'on irait vraiment. Cocher « non maintenue » pour en écarter une.", "qui": "Ensemble", "fait": false }
+  ],
+
+  "conseils": [
+    {
+      "phase": "Inscriptions",
+      "items": [
+        { "titre": "Le faire ensemble, au calme", "texte": "Profiter des vacances de Noël, sans attendre les derniers jours : les serveurs saturent. Les parents peuvent prendre en charge la partie administrative, même si l'élève est majeure." },
+        { "titre": "Adresse mail familiale", "texte": "Une adresse dédiée, avec mot de passe commun, sur les deux téléphones : les rappels (et plus tard SIGEM) n'échappent à personne." },
+        { "titre": "Aller jusqu'au bout", "texte": "L'inscription n'est valide qu'avec la mention « dossier validé » ou « confirmation inscription ». On peut revenir modifier jusqu'à la clôture ; un nouveau code de signature à chaque fois, c'est normal." },
+        { "titre": "Pièces justificatives", "texte": "Pièce d'identité valide et attestation JDC indispensables. Fichiers de moins de 2 Mo : sinon le site affiche juste « refusé »." },
+        { "titre": "Liste d'écoles", "texte": "Une école rêve, des écoles où l'on serait content d'aller, une école de sécurité. En ECG à LLG, on ne redouble que marginalement : la sécurité compte." },
+        { "titre": "Coefficients", "texte": "Les noms d'écoles sous chaque épreuve sont ceux des concepteurs. On passe tout ; chaque école pondère à sa façon (brochure, p. 12)." },
+        { "titre": "Centre en province", "texte": "Souvent très confortable : petit centre, logement à pied. Presque toujours accepté ; un refus est signalé entre le 20 janvier et le 20 février, avec repli sur Paris." }
+      ]
+    },
+    {
+      "phase": "Révisions et année",
+      "items": [
+        { "titre": "Commencer tôt", "texte": "Un mois à un mois et demi avant les écrits : environ 2 h par jour de reprise des notions de 1re et 2e année, en plus des exercices demandés." },
+        { "titre": "Les deux semaines sans cours", "texte": "Venir travailler au lycée. Chaque matin un sujet en conditions réelles (4 h), correction en début d'après-midi, puis révision du cours." },
+        { "titre": "Le cours avant tout", "texte": "À l'écrit, il donne vite les premiers points ; à l'oral, y revenir quand on bloque montre une base solide. Flashcards utiles." },
+        { "titre": "Revoir la 1re année", "texte": "Certains chapitres de 1re année ne sont pas revus en 2e mais tombent au concours." },
+        { "titre": "Travailler à plusieurs", "texte": "Réviser entre amis aide beaucoup. À LLG l'esprit de classe est à l'entraide : ne pas avoir honte de demander de l'aide, y compris aux élèves qui redoublent." },
+        { "titre": "Langues", "texte": "La méthode rapporte plus que le vocabulaire. Ne jamais faire l'impasse sur la LV2 : chaque point compte." },
+        { "titre": "Culture générale", "texte": "Écouter vraiment le cours. Préparer des fiches d'exemples, des plans types et des citations réutilisables d'un sujet à l'autre." },
+        { "titre": "Relativiser les notes", "texte": "Les notes et le classement de l'année ne prédisent pas le concours ; la progression compte davantage. Il y a chaque année de grosses surprises dans les deux sens." },
+        { "titre": "Rapports de jury", "texte": "Les parents peuvent les lire et transmettre seulement ce qui concerne leur enfant." },
+        { "titre": "Sommeil", "texte": "Dormir ce dont on a besoin, 7 h ou 9 h selon les personnes. Rogner sur le sommeil n'est pas efficace." },
+        { "titre": "Pas de prise de risque", "texte": "Pas de vacances en février, pas de sport à risque : une entorse ou un bras cassé pénalise lourdement." }
+      ]
+    },
+    {
+      "phase": "Jour des écrits",
+      "items": [
+        { "titre": "Convocation + pièce d'identité", "texte": "Convocation papier (téléphone éteint en salle) et pièce d'identité : vérifier le sac deux fois. Chaque année, des élèves les oublient." },
+        { "titre": "Arriver tôt", "texte": "Au moins 30 min avant, beaucoup plus le premier jour. Les épreuves commencent vers 8h15-8h30 : pleine heure de pointe." },
+        { "titre": "Transports", "texte": "Repérage préalable un jour de semaine. Passe Navigo vérifié, appli VTC installée en cas de panne de RER." },
+        { "titre": "Boîte transparente", "texte": "La trousse est interdite sur la table et les tables sont petites. Une boîte transparente dans un coin est autorisée." },
+        { "titre": "Stylos et encre", "texte": "Le stylo habituel, en plusieurs exemplaires, encre foncée (copies scannées). Pas de stylo à friction : la chaleur du scanner peut effacer l'encre. Effaceur avec modération, Bic de secours si le papier boit." },
+        { "titre": "Montre", "texte": "Montre non connectée à l'aspect clairement classique, ou petit réveil posé sur la table. Oreilles visibles, pas de capuche." },
+        { "titre": "Bouchons d'oreilles", "texte": "Les grands centres sont bruyants : passages, surveillants qui circulent." },
+        { "titre": "Vêtements en couches", "texte": "Les halls peuvent être froids ou chauds en avril : t-shirt léger, pull fin, gros sweat ou écharpe." },
+        { "titre": "Manger", "texte": "Prévoir le déjeuner, de l'eau, des barres de céréales (pas de chocolat). Se ravitailler sur place est difficile." },
+        { "titre": "Toilettes", "texte": "Sous-dimensionnées : anticiper pendant les pauses." },
+        { "titre": "Pauses et soirées", "texte": "Profiter des pauses pour se détendre et manger. Se coucher tôt ; la première nuit est souvent mauvaise, ensuite ça s'installe." }
+      ]
+    },
+    {
+      "phase": "Mental",
+      "items": [
+        { "titre": "Rester dans sa bulle", "texte": "Ne pas demander aux autres ce qu'ils ont fait : ceux qui pensent avoir réussi n'en savent rien." },
+        { "titre": "Passer vite à autre chose", "texte": "Conseil n°1 des anciens. Une épreuve ratée l'est souvent pour beaucoup. Chaque épreuve, chaque jour, chaque oral repart de zéro." },
+        { "titre": "Le ressenti est trompeur", "texte": "L'impression de réussite ou d'échec est peu fiable, surtout à l'oral. Un ancien a eu 7 dans une épreuve et a quand même intégré." },
+        { "titre": "Être « le moins nul »", "texte": "Ce n'est pas le meilleur qui passe, c'est le moins nul. Cette vision enlève la pression de l'excellence." },
+        { "titre": "Ne jamais lâcher", "texte": "Des écrits décevants se rattrapent : les oraux pèsent lourd. Tenir jusqu'au dernier oral, même quand des amis ont fini." },
+        { "titre": "Après la dernière épreuve", "texte": "Penser à autre chose, ne pas chercher à deviner les résultats." }
+      ]
+    },
+    {
+      "phase": "Oraux : organisation",
+      "items": [
+        { "titre": "C'est à la famille d'organiser", "texte": "Un vrai tour de France. Les écoles ouvrent leurs réservations à des dates différentes : réserver dès l'ouverture." },
+        { "titre": "Langues rares", "texte": "Les examinateurs ne sont présents que quelques jours : dates imposées. On peut modifier un créneau jusqu'à la veille, mais avec de moins en moins de choix." },
+        { "titre": "Ordre et rythme", "texte": "Si possible, commencer par des écoles moins visées pour s'entraîner. 4 ou 5 écoles, c'est déjà beaucoup. Un jour de repos entre deux écoles." },
+        { "titre": "Une journée entière par école", "texte": "Convocation vers 7h30-8h, petit-déjeuner, discours des élèves, buffet, goodies. Ambiance très festive : garder la tête froide et rester impeccable." },
+        { "titre": "BDE et club admissibles", "texte": "Logement chez des élèves, hôtels ou Airbnb partenaires, groupes WhatsApp ou Instagram, parfois accueil à la gare." },
+        { "titre": "Tenue", "texte": "Même tenue en 3-4 exemplaires, chemises de rechange, petit fer à repasser, chaussures déjà faites. Pour la province, partir la veille." },
+        { "titre": "Chaleur", "texte": "Canicule l'an dernier, salles pas toujours climatisées : eau, brumisateur, haut de rechange pour la mi-journée, matières qui respirent." },
+        { "titre": "Internat", "texte": "L'internat LLG ferme vers le 4-5 juillet alors que les oraux BCE vont jusqu'au 6 : prévoir un autre logement." },
+        { "titre": "Frais", "texte": "Chaque école facture ses oraux (montants dans la brochure)." }
+      ]
+    },
+    {
+      "phase": "Oraux : performance",
+      "items": [
+        { "titre": "Présentation", "texte": "Écriture lisible au tableau, idées claires, raisonnement visible." },
+        { "titre": "Rebondir sur les pistes", "texte": "La réaction aux indications de l'examinateur est évaluée. La plupart des examinateurs sont bienveillants et guident." },
+        { "titre": "Revenir au cours", "texte": "Quand on bloque, repartir des bases montre la solidité du socle." },
+        { "titre": "Montrer de l'intérêt", "texte": "Surtout en langues : opinion personnelle, questions, vraie conversation." },
+        { "titre": "Aucune matière secondaire", "texte": "Pour un ancien, c'est l'oral de français qui a fait la différence." }
+      ]
+    },
+    {
+      "phase": "Choix des écoles et SIGEM",
+      "items": [
+        { "titre": "Se renseigner à froid", "texte": "Aux vacances de printemps : programmes, spécialisations, partenariats internationaux, cohérence avec le projet. Prendre du recul sur les classements, qui changent de critères chaque année." },
+        { "titre": "Ordre réel de préférence", "texte": "Pas de calcul : mettre une école plus bas n'augmente pas les chances d'y être pris." },
+        { "titre": "Seulement des écoles où l'on irait", "texte": "L'acompte est encaissé si l'élève est affectée, même si elle renonce ; remboursé si elle n'est affectée nulle part. Cocher « non maintenue » pour écarter une école." },
+        { "titre": "Un seul tour", "texte": "L'affectation du 16 juillet est définitive." },
+        { "titre": "Garder un plan B", "texte": "Décider de redoubler se fait après les épreuves, pas avant. Si besoin, prévenir l'administration dès le conseil de classe de fin d'année ou pendant l'été." }
+      ]
+    },
+    {
+      "phase": "Rôle des parents",
+      "items": [
+        { "titre": "Logistique", "texte": "Transports, repas, tâches de la maison : libérer du temps. Accompagner si possible (congés)." },
+        { "titre": "Soutien émotionnel", "texte": "Un ancien élève se sentait incompris ; voir sa famille le soutenir et lui sourire comptait énormément." },
+        { "titre": "Juste distance", "texte": "Laisser de l'espace quand elle en a besoin, être très présent quand le moral flanche." },
+        { "titre": "Vérifier discrètement", "texte": "Inscription validée, pièces envoyées, convocations imprimées : un coup d'œil ne coûte rien." }
+      ]
+    }
+  ],
+
+  "liens": [
+    { "label": "Concours BCE", "url": "https://www.concours-bce.com" },
+    { "label": "ECRICOME", "url": "https://www.ecricome.org" },
+    { "label": "SIGEM", "url": "https://www.sigem.org" }
+  ]
+}
